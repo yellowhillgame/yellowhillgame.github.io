@@ -1,0 +1,134 @@
+:root {
+  color-scheme: dark;
+  --background: #080e17;
+  --surface: #101925;
+  --text: #f5f7fa;
+  --muted: #b8c5d1;
+  --amber: #ffad57;
+  --border: #2e3b49;
+  font: 100%/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--text); }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+a:focus-visible { outline: 3px solid #8be3ff; outline-offset: 5px; }
+.shell { width: min(100% - 3rem, 75rem); margin-inline: auto; }
+
+.site-header, .site-footer {
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.brand { font-weight: 740; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover, .brand:hover { color: var(--amber); }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0c1420;
+  border-block: 1px solid var(--border);
+}
+
+.hero-art {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 auto;
+  width: min(100%, 105rem);
+  height: 100%;
+  object-fit: cover;
+  object-position: 63% 53%;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #080e17 0%, #080e17ed 24%, #080e1780 45%, transparent 73%);
+}
+
+.hero-inner { display: flex; align-items: center; min-height: clamp(34rem, 48vw, 44rem); }
+.hero-copy { width: min(34rem, 100%); padding-block: 3rem; }
+h1, h2, .tagline { margin: 0; }
+h1, h2 { font-family: "Arial Black", system-ui, sans-serif; font-weight: 900; }
+
+h1 {
+  font-size: clamp(4rem, 9vw, 8.25rem);
+  line-height: .88;
+  letter-spacing: -.078em;
+  text-transform: uppercase;
+}
+
+h1 span { display: block; color: var(--amber); }
+.tagline { margin-top: 1.45rem; font-size: clamp(1.12rem, 2.2vw, 1.55rem); font-weight: 740; }
+.summary { max-width: 36ch; margin: .65rem 0 1.5rem; color: var(--muted); }
+.stores { display: flex; flex-wrap: wrap; gap: .7rem; }
+
+.store {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 3.65rem;
+  min-width: 9.3rem;
+  padding: .52rem 1.05rem .6rem;
+  border: 1px solid #76899b;
+  border-radius: .66rem;
+  color: var(--text);
+  background: #101b2a;
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+.store-ios { border-color: var(--amber); }
+.store:hover { border-color: var(--amber); background: #263648; }
+.store-caption { font-size: .72rem; color: #c9d8e3; }
+.store-name { font-size: 1.15rem; font-weight: 760; }
+
+.gameplay { padding-block: clamp(2.4rem, 6vw, 5rem); }
+h2 { margin-bottom: 1.4rem; font-size: clamp(1.65rem, 4vw, 2.6rem); letter-spacing: -.045em; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+figure { margin: 0; overflow: hidden; border: 1px solid var(--border); border-radius: .9rem; background: var(--surface); }
+figure img { width: 100%; height: auto; }
+figcaption { display: grid; gap: .35rem; padding: 1rem; }
+figcaption strong { font-size: 1.06rem; }
+figcaption span { color: var(--muted); font-size: .92rem; }
+.site-footer { min-height: 5rem; border-top: 1px solid var(--border); }
+
+@media (max-width: 62rem) {
+  .hero-art { object-position: 66% 53%; }
+  .hero::after { background: linear-gradient(90deg, #080e17 0%, #080e17de 31%, #080e1766 57%, transparent 81%); }
+}
+
+@media (max-width: 43rem) {
+  .shell { width: calc(100% - 2rem); }
+  .site-header, .site-footer { min-height: 3.6rem; font-size: .85rem; }
+  nav { gap: .4rem .8rem; }
+  .hero { display: flex; flex-direction: column; background: var(--background); }
+  .hero-inner { min-height: auto; order: -1; }
+  .hero-copy { padding: 2rem 0 1.2rem; }
+  h1 { font-size: clamp(3.45rem, 13vw, 5.4rem); }
+  .tagline { margin-top: .9rem; }
+  .summary { margin-bottom: 1.05rem; }
+  .hero-art {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.65;
+    object-position: 72% 47%;
+  }
+  .hero::after { content: none; }
+  .gallery { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 23rem) {
+  .stores { gap: .45rem; }
+  .store { min-width: 0; padding-inline: .75rem; }
+}
